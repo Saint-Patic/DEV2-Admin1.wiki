@@ -1,7 +1,7 @@
 ## Introduction : Présentation générale de la classe et des objectifs.
 La class Fraction permet d'effectuer différent calcul entre deux fractions. Les opérateurs ont été surchargés pour faciliter l'écriture de tests dans le bloc "__main__". Il y a aussi différents tests qui permettent de vérifier différentes règles qui concerne les fractions comme le dénominateur doit être différent de 0, etc. Cette version est la première donc il se peut qu'elle ne soit pas parfaite.
 ## Historique des modifications : Liste des changements depuis la dernière version.
-Première soumission donc pas de nouveau changement par rapport à une ancienne version.
+Première soumission donc pas de nouveau changement par rapport à une ancienne version, hormis la version initiale donnée.
 ## Lien vers la spécification :
 https://github.com/Saint-Patic/DEV2/blob/main/specs.txt
 ## Lien vers l'implémentation : URL vers le fichier Python de la classe.
