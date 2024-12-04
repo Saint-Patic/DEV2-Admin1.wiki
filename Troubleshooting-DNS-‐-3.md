@@ -1,4 +1,4 @@
-# **Situation 1 :**
+# **Situation 3 :**
 
 ## _Identification du problème_
 J'ai d'abord effectuer un `ping 1.1.1.1` pour vérifier si la connectivité réseau vers internet fonctionne. Celle-ci fonctionnait bien. Mais quand j'ai voulu faire un autre ping mais cette fois-ci vers `ping www.google.com` et `ping www.woodytoys.lab`, ces deux ping m'ont donné l'erreur `Temporary failure in name resolution`. Cela prouve que le client n'arrive pas à résoudre les noms de domaine internes et externes. Vu que le ping vers internet a fonctionné, il s'agit ici d'un problème DNS.
