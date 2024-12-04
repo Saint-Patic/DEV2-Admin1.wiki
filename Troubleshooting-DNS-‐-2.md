@@ -2,7 +2,8 @@
 
 ## _Identification du problème_
 
-Après avoir démarré le serveur DHCP et les serveurs DNS (résolveur et SOA), j'ai vérifié la connectivité réseau depuis le poste du directeur. Le `ping 1.1.1.1` et `ping www.google.com` a fonctionné, confirmant l'accès à Internet et la résolution DNS externe. Cependant, la résolution des domaines internes `ping www.woodytoys.lab` a échoué avec l'erreur _**Name or service not known**_. Cela indique que le poste client n'arrive pas à résoudre les noms locaux via le serveur DNS interne. Le problème pourrait venir d'une erreur de configuration de la zone DNS sur le serveur.
+
+Après avoir démarré le serveur DHCP et les serveurs DNS (résolveur et SOA), j'ai vérifié la connectivité réseau depuis le poste du directeur. Le ping vers `1.1.1.1` et `www.google.com` a fonctionné, confirmant l'accès à Internet et la résolution DNS externe. Cependant, la résolution des domaines internes (`www.woodytoys.lab` et `mail.woodytoys.lab`) a échoué avec l'erreur **_Name or service not known_**. Cela indique que le poste client n'arrive pas à résoudre les noms locaux via le serveur DNS interne. Le problème pourrait venir d'une erreur de configuration de la zone DNS sur le serveur.
 
 ![image](https://github.com/user-attachments/assets/463ed220-d87c-4e8b-a58a-2d191db72de0)
 
@@ -36,18 +37,20 @@ Après avoir démarré le serveur DHCP et les serveurs DNS (résolveur et SOA), 
 ## _Description du problème_ 
 * Le serveur SOA (`192.168.0.3`) n'est pas correctement configuré pour répondre aux requêtes DNS du résolveur (`192.168.0.2`).
 Cela peut être dû à une mauvaise configuration du résolveur, qui ne redirige pas correctement les requêtes vers le SOA, ou à un problème de gestion de la zone sur le SOA, comme un fichier de zone incorrect ou inaccessible. 
+
 Résultat : le résolveur n'obtient pas de réponse, ce qui empêche la résolution des noms de domaine.
 
 ![image](https://github.com/user-attachments/assets/8a97fdab-ebf7-4c30-b667-789b2dea15ed)
 
-* Que faire pour régler le problème? 
+## _Proposition de solution_
+* Que faire pour régler le problème?
 
-Changements dans le named.conf du SOA (de listen-on et allow-query)
+Changements dans le named.conf du SOA au niveau de **_listen-on_** et **_allow-query_**
 
 ![image](https://github.com/user-attachments/assets/7986c6dd-6479-4d02-9fb0-a73400c8ab50)
 
 * Comment valider que le problème est effectivement résolu? 
 
-On refait des ping pour vérifier la bonne connectivité DNS du réseaux :
+Les `ping www.woodytoys.lab` et `ping mail.woodytoys.lab` fonctionnent de nouveau:
 
-![image](https://github.com/user-attachments/assets/a507637c-c6f3-4985-befb-789cc6c6adfd)
+![image](https://github.com/user-attachments/assets/d0727e2c-8e7e-4565-8548-b73964d86b07)
