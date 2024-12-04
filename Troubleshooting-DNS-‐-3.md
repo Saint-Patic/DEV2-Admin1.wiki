@@ -1,46 +1,48 @@
 # **Situation 3 :**
 
 ## _Identification du problème_
-J'ai d'abord effectuer un `ping 1.1.1.1` pour vérifier si la connectivité réseau vers internet fonctionne. Celle-ci fonctionnait bien. Mais quand j'ai voulu faire un autre ping mais cette fois-ci vers `ping www.google.com` et `ping www.woodytoys.lab`, ces deux ping m'ont donné l'erreur `Temporary failure in name resolution`. Cela prouve que le client n'arrive pas à résoudre les noms de domaine internes et externes. Vu que le ping vers internet a fonctionné, il s'agit ici d'un problème DNS.
+Après avoir lancé la simulation, j'ai démarré le serveur DHCP avec la commande `dhcpd`, puis les serveurs résolveur et SOA avec `named`, sans activer les logs au départ. Depuis le poste du directeur, j'ai effectué un `ping 1.1.1.1`, qui a réussi, tout comme le `ping www.google.com`. En revanche, le `ping www.woodytoys.lab` a échoué avec l'erreur **_Name or service not known_**, de même que pour `mail.woodytoys.lab`. Ces tests montrent qu'il y a un problème de résolution DNS spécifique à la zone `woodytoys.lab` sur le poste du directeur. Ne pouvant identifier immédiatement l'origine du problème, j'ai poursuivi l'analyse en vérifiant la configuration des serveurs du réseau.
 
-![image](https://github.com/user-attachments/assets/62d3e08c-663c-4491-8b38-7ad317fedcf5)
+![image](https://github.com/user-attachments/assets/f1a75c72-9d34-4f90-af22-e387ac852841)
 
 
 ## _Collecte des symptômes_
 
 ### Wireshark
-* J'ai effectué une capture entre le resolver et le switch pour vérifier si le resolver recevait bien les requêtes envoyées. 
+* J'ai effectué une capture entre le resolver et le switch pour vérifier les échanges. 
 * Donnez un screenshot de l'output obtenu 
-![image](https://github.com/user-attachments/assets/5534f7c3-a84e-4376-afe2-6c0a1fc5af8a)
-* On voit ici que lorsqu'un ping est lancé, il est immédiatement _**REFUSED**_.
+![image](https://github.com/user-attachments/assets/35d761c8-81d4-4b1f-8a40-6b8fffb3b47e)
+* Requêtes DNS infructueuses :
+Les machines avec les adresses IP `192.168.0.11` et `192.168.0.2` envoient des requêtes DNS pour résoudre les noms `mail.woodytoys.lab` et `www.woodytoys.lab`. Cependant, le serveur DNS répond systématiquement par **_No such name_** pour les adresses IPv4 et IPv6, indiquant qu’il ne reconnaît pas ces domaines.
+
+* Manque de configuration des zones :
+Lors des tentatives de résolution, le serveur DNS semble rechercher les enregistrements en amont mais ne parvient pas à obtenir de réponse valide. Cela suggère que la zone `woodytoys.lab` n’est pas correctement configurée ou n’est pas accessible sur le serveur.
 
 ### Logs du resolver
 
 * J'ai aussi été vérifier les logs sur le resolver. 
 * Donnez un screenshot de l'output obtenu
-![image](https://github.com/user-attachments/assets/ee53803f-bc3a-4f6d-a9da-c52bbf0a037c)
+![image](https://github.com/user-attachments/assets/beacbe1e-05e5-4342-85db-a5ec272bbe64)
 
-* On peut voir lors d'un ping, l'erreur suivante : _**allow-query-cache did not match**_
+* On peut voir lors d'un ping, l'erreur suivante : _**network unreachable resolving**_
 
 ## _Description du problème_ 
 * Où se trouve l'erreur?
 
-Avec les informations obtenues, j'ai été vérifier le fichier de config du resolver _**named.conf**_. Dans _**allow-recursion**_, l'un des réseaux écris est mauvais, il s'agit du _**192.168.1.0/24**_
+Le problème réseau est lié à une configuration incomplète du fichier `named.conf` sur le résolveur.
+Les zones associées au domaine `woodytoys.lab` n'ont pas été définies, ce qui empêche l'accès aux services www et mail.
 
-![image](https://github.com/user-attachments/assets/a1b02dc0-0e49-4346-b80d-baf57fc0dc9e)
+![image](https://github.com/user-attachments/assets/868fb358-3849-401f-af69-baa065a1e741)
 
-* Quel est le lien entre les symptômes et cette erreur? 
-
-Vu que le réseau donné est mauvais, les requêtes provenant du réseaux _**192.168.0.0/24**_ ne seront jamais acceptées. 
 ## _Proposition de solution_
 * Que faire pour régler le problème? 
 
-Il suffit de corriger le réseaux _**192.168.1.0/24**_ en _**192.168.0.0/24**_ qui correspond à notre réseau. Comme ci-dessous :
+On rajoute les zones `woodytoys.lab` et `0.168.192.in-addr.arpa` dans le `named.conf` du résolveur :
 
-![image](https://github.com/user-attachments/assets/22d95a38-cde8-4714-89c3-1d8a4194bf45)
+![image](https://github.com/user-attachments/assets/87a4d3e8-0e8c-4299-aa62-b9ac97d517ed)
 
 * Comment valider que le problème est effectivement résolu? 
 
 On refait des ping pour vérifier la bonne connectivité DNS du réseaux :
 
-![image](https://github.com/user-attachments/assets/a507637c-c6f3-4985-befb-789cc6c6adfd)
+![image](https://github.com/user-attachments/assets/9cf9a3c1-1283-4761-82c8-3ca344fb0688)
