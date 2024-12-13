@@ -18,7 +18,7 @@ Quand on fait la commande `links http://www.woodytoys.lab`, on obtient une erreu
 
 ### Commande netstat -nltu
 
-* J'ai effectué la commande `netstat -nltu` pour vérifier la syntaxe du fichier de configuration. 
+* J'ai effectué la commande `netstat -nltu`. 
 * Donnez un screenshot de l'output obtenu
 ![image](https://github.com/user-attachments/assets/59a72b67-d220-43fd-9df9-7cd0363fd5f1)
 
@@ -32,20 +32,22 @@ On peut en déduire qu'à cause de l'**erreur 404**, le chemin d'accès est soit
 
 ![image](https://github.com/user-attachments/assets/c2f104d9-118e-4f4d-b7e1-bbdb98be8e0e)
 
+![image](https://github.com/user-attachments/assets/f9b24f22-9465-482a-bdc1-5bb3f6fe6ceb)
+
+
 * Quel est le lien entre les symptômes et cette erreur? 
 
-Vu que le port écrit est le mauvais, il va afficher le site mentionner au port 80, ici **www**. 
+Vu que le fichier indiqué n'existe pas, cela conduit à une **erreur 404 Not Found** car le fichier n'a pas été trouvé. 
 ## _Proposition de solution_
 * Que faire pour régler le problème? 
 
-Il suffit de corriger le port dans le VirtualHost **8000** par **80**. Comme ci-dessous :
+Il suffit de changer le fichier spécifier **home.html** en **index.html** :
 
-![image](https://github.com/user-attachments/assets/00bda91f-3b70-4705-8280-4cf9cab386f7)
+![image](https://github.com/user-attachments/assets/43150316-95f8-4caa-a987-deafd83047aa)
 
-Mais si on décide de ne pas changer le port, on peut juste spécifier le numéro de port quand on veut faire appel au site avec `links http://blog.woodytoys.lab:8000` même si ça n'est pas la meilleure des solutions car ça marche aussi avec `links http://www.woodytoys.lab:8000`.
 
 * Comment valider que le problème est effectivement résolu? 
 
-On refait des requêtes `links http://blog.woodytoys.lab`:
+On refait des requêtes `links http://www.woodytoys.lab`:
 
-![image](https://github.com/user-attachments/assets/4c91f41a-dfa0-46fe-8705-8a47a5e8c6a3)
+![image](https://github.com/user-attachments/assets/997ef138-073b-4ded-92a6-d58af18f0a1f)
