@@ -1,13 +1,13 @@
 # **Situation 1 :**
 
 ## _Identification du problème_
-Quand on fait la commande `links http://blog.woodytoys.lab`, ça ouvre la page www plutôt que celle du blog.
+Quand on fait la commande `links http://blog.woodytoys.lab`, ça ouvre la page **www** plutôt que celle du **blog**.
 
 
 ## _Collecte des symptômes_
 
 ### Wireshark
-* J'ai effectué une capture entre www et le switch pour voir le traffic. 
+* J'ai effectué une capture entre www et le switch pour voir le trafic. 
 * Donnez un screenshot de l'output obtenu 
 ![image](https://github.com/user-attachments/assets/e8c4603f-bf5f-476f-a023-bebb03af9cfd)
 * On peut voir que quand je fais un `links http://www.woodytoys.lab` et `links http://blog.woodytoys.lab`, les deux s'effectuent sur le port 80.
@@ -43,4 +43,4 @@ Mais si on décide de ne pas changer le port, on peut juste spécifier le numér
 
 On refait des requêtes `links http://blog.woodytoys.lab`:
 
-![image](https://github.com/user-attachments/assets/a507637c-c6f3-4985-befb-789cc6c6adfd)
+![image](https://github.com/user-attachments/assets/4c91f41a-dfa0-46fe-8705-8a47a5e8c6a3)
