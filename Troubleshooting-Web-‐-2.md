@@ -24,6 +24,9 @@ Quand on fait la commande `links http://www.woodytoys.lab`, on obtient une erreu
 
 * Là aussi, rien à déclarer.
 
+![image](https://github.com/user-attachments/assets/685c31a9-66f6-41f7-8e57-3e657505fb7a)
+
+
 
 ## _Description du problème_ 
 * Où se trouve l'erreur?
