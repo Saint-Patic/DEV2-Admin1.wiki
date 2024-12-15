@@ -26,10 +26,10 @@ Quand on fait la commande `links http://www.woodytoys.lab`, on obtient une erreu
 
 ### Wireshark
 
-* J'ai effectué une capture entre www et le switch pour voir le trafic HTTP. J'y ai rajouté le filtre **HTTP** pour ne voir que la partie qui concerne les requêtes **HTTP**, vu notre problème de l'**erreur 404**.
+* J'ai effectué une capture entre www et le switch pour examiner le trafic **HTTP**. J'y ai appliqué un filtre **HTTP** afin de n’afficher que les requêtes et réponses liées à notre problème d'**erreur 404**.
 * Donnez un screenshot de l'output obtenu
 ![image](https://github.com/user-attachments/assets/685c31a9-66f6-41f7-8e57-3e657505fb7a)
-* Lors d’une capture Wireshark, une requête **HTTP GET** émise par le client (à l’adresse IP `192.168.0.11`) vers le serveur (à l’adresse IP `192.168.0.4`) a reçu une réponse avec le code **HTTP 404 (Not Found)**. Le serveur a donc reçu la requête et a répondu qu’il ne trouvait pas la ressource demandée.
+*Lors de la capture, une requête **HTTP GET** a été émise par le client (`IP : 192.168.0.11`) vers le serveur (`IP : 192.168.0.4`). Le serveur a bien reçu la requête et a répondu avec le code `HTTP 404 Not Found`, indiquant que la ressource demandée n’a pas été trouvée. Les en-têtes **HTTP**, notamment le champ Host, confirment que la requête cible bien le domaine `www.woodytoys.lab`. Cela exclut un problème de connectivité ou de résolution DNS et pointe vers une erreur côté serveur, soit dans la configuration du fichier virtuel (`.conf`), soit dans l'absence du fichier attendu dans le répertoire du site.
 
 
 
