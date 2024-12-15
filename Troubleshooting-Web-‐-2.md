@@ -24,7 +24,13 @@ Quand on fait la commande `links http://www.woodytoys.lab`, on obtient une erreu
 
 * Là aussi, rien à déclarer.
 
+### Wireshark
+
+* J'ai effectué une capture entre www et le switch pour voir le trafic HTTP. 
+* Donnez un screenshot de l'output obtenu
 ![image](https://github.com/user-attachments/assets/685c31a9-66f6-41f7-8e57-3e657505fb7a)
+* Lors d’une capture Wireshark, une requête HTTP GET émise par le client (à l’adresse IP 192.168.0.11) vers le serveur (à l’adresse IP 192.168.0.4) a reçu une réponse avec le code HTTP 404 (Not Found). Le serveur a donc reçu la requête et a répondu qu’il ne trouvait pas la ressource demandée.
+
 
 
 
