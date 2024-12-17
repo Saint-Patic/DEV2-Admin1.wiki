@@ -93,3 +93,5 @@ Le système de gestion d'inventaire est destiné à fournir un outil simple et e
 - **Jour 5** : Tests et validation.
 - **Jour 6** : Documentation et livraison.
 
+Problème pendant:
+* redéfinition de variable
