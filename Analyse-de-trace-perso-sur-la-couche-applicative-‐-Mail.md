@@ -4,7 +4,7 @@
 **Objectif :** Présenter les étapes complètes d'une communication sécurisée via POP3, expliquer les rôles du client et du serveur, et détailler des en-têtes de paquets significatifs.
 
 # 2. Établissement de la connexion TCP
-Screenshot 1 : Handshake TCP
+![image](https://github.com/user-attachments/assets/5e533358-d95b-41de-9fc2-7b2db2f99021)
 Description :
 
 * **Paquets 1-3 :** Établissement de la connexion TCP (3-way handshake).
