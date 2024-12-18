@@ -1,94 +1,20 @@
-# Cahier des charges : Système de gestion d'inventaire en ligne de commande
+# Fonctionnalités du Programme de Gestion d'Inventaire
+Ce programme de gestion d'inventaire centralise les données provenant de plusieurs fichiers CSV, permet de les rechercher, de les visualiser et de générer des rapports. Il est conçu pour répondre à des objectifs SMART afin d'assurer une manipulation efficace des données.
 
-## 1. **Introduction**
-### 1.1 Contexte
-Le système de gestion d'inventaire est destiné à fournir un outil simple et efficace pour consolider, rechercher et analyser des données d'inventaire issues de plusieurs fichiers CSV. L'application fonctionnera en ligne de commande et offrira des fonctionnalités clés comme l'importation, la recherche et la génération de rapports.
+## 1. Consolidation des fichiers CSV
+Le programme combine plusieurs fichiers CSV contenant des données d’inventaire en une seule base. Les fichiers doivent respecter un format compatible avec des colonnes comme Product, Category, Quantity, et UnitPrice. Cette fonctionnalité permet de consolider jusqu’à 100 fichiers en un seul traitement rapide. Les données sont immédiatement visibles après la consolidation et sauvegardées automatiquement dans un fichier nommé consolidated_database.csv.
 
-### 1.2 Objectifs
-- Faciliter la gestion d'inventaire pour des utilisateurs non techniques.
-- Proposer une solution portable et compatible avec différents systèmes d'exploitation (Windows, macOS, Linux).
-- Garantir la persistance des données consolidées.
-- Permettre l'analyse des données par catégorie et quantité.
+## 2. Recherche dans la base consolidée
+La recherche avancée permet de filtrer les données par des critères spécifiques tels que la catégorie, le produit ou d’autres colonnes. Que ce soit pour des valeurs textuelles ou numériques (Quantity, UnitPrice), la recherche retourne un tableau de résultats ou un message d’avertissement si aucun résultat n’est trouvé. Elle fonctionne même avec des valeurs manquantes ou des types de données mixtes.
 
-## 2. **Description fonctionnelle**
-### 2.1 Fonctionnalités principales
-1. **Importation de fichiers CSV**
-   - Consolider plusieurs fichiers CSV dans une base de données commune.
-   - Identifier et rapporter les erreurs lors du chargement.
+## 3. Génération de rapports récapitulatifs
+Le programme génère un rapport synthétisant les données d’inventaire, incluant des totaux par catégorie et par produit. Ces rapports sont automatiquement sauvegardés dans un fichier CSV ou affichés directement dans la console avec un tableau formaté. Ils permettent une analyse rapide des stocks et des valeurs financières.
 
-2. **Recherche dans l’inventaire**
-   - Rechercher des éléments selon un critère spécifique (par exemple : Catégorie, Produit).
-   - Afficher les résultats directement dans la console.
+## 4. Mode interactif (ligne de commande)
+Un mode interactif guide l’utilisateur à travers les fonctionnalités principales via un menu clair et structuré. Les utilisateurs peuvent naviguer facilement entre les options sans avoir à connaître les arguments de commande. Le menu propose des options pour consolider des fichiers, afficher les données, effectuer une recherche ou générer un rapport. Les messages d’erreur sont clairs et les validations des entrées utilisateurs évitent les erreurs.
 
-3. **Affichage des données consolidées**
-   - Afficher toutes les données consolidées disponibles.
-   - Signaler si la base est vide.
+## 5. Sauvegarde et chargement automatiques
+Le programme sauvegarde automatiquement la base consolidée lors de la fermeture et la charge au démarrage suivant. Cela permet de reprendre facilement une session sans perdre les données. Si aucun fichier sauvegardé n’est trouvé, le programme crée une nouvelle base vide. La charge d’une base consolidée se fait en moins de 2 secondes.
 
-4. **Génération de rapports**
-   - Produire un fichier CSV récapitulatif avec des statistiques par catégorie (quantité totale, valeur totale).
-   - Sauvegarder le rapport dans un fichier spécifié par l’utilisateur.
-
-5. **Persistance des données**
-   - Sauvegarder automatiquement les données consolidées dans un fichier à chaque modification.
-   - Charger la base consolidée à chaque démarrage.
-
-### 2.2 Commandes disponibles
-- **`import [fichiers]`** : Importer et consolider des fichiers CSV.
-- **`search [critère] [valeur]`** : Rechercher des produits dans l’inventaire.
-- **`report [chemin de sortie]`** : Générer un rapport récapitulatif.
-- **`show`** : Afficher les données consolidées.
-
-### 2.3 Messages d’erreur
-- « Critère non valide » si un critère de recherche ne correspond pas aux colonnes disponibles.
-- « Base consolidée vide » si aucune donnée n’est présente lors de l’affichage ou de la génération de rapports.
-- Erreurs claires en cas de fichier CSV manquant ou mal formé.
-
-## 3. **Description technique**
-### 3.1 Technologies utilisées
-- **Langage** : Python 3.10+
-- **Bibliothèques** :
-  - `argparse` : Gérer les arguments en ligne de commande.
-  - `pandas` : Manipulation et analyse des données CSV.
-  - `pathlib` : Gestion des chemins de fichiers.
-
-### 3.2 Structure du projet
-- **`script.py`** : Fichier principal contenant le code exécutable.
-- **Fichiers CSV** : Fichiers d’entrée et fichier consolidé (`consolidated_database.csv`).
-
-### 3.3 Algorithme général
-1. Charger la base consolidée existante (étape initiale).
-2. Lire et interpréter la commande utilisateur.
-3. Exécuter la fonctionnalité demandée.
-4. Sauvegarder les données modifiées si nécessaire.
-
-## 4. **Contraintes**
-### 4.1 Techniques
-- Compatibilité avec les systèmes d’exploitation courants.
-- Gestion d’erreurs pour garantir la stabilité de l’application.
-
-### 4.2 Utilisateur
-- Connaissances minimales en ligne de commande.
-- Organisation des fichiers CSV en un emplacement accessible.
-
-## 5. **Livrables**
-1. Script Python fonctionnel : `script.py`.
-2. Exemple de fichier CSV : `sample_inventory.csv`.
-3. Documentation utilisateur expliquant les commandes et le fonctionnement.
-
-## 6. **Tests**
-### 6.1 Cas de test
-- Importation de fichiers valides/invalides.
-- Recherche avec critères valides/invalides.
-- Affichage d’une base vide/non vide.
-- Génération de rapport avec données correctes.
-
-### 6.2 Critères de validation
-- Toutes les fonctionnalités opèrent sans erreurs inattendues.
-- Messages d’erreur clairs pour l’utilisateur.
-- Persistance des données entre les exécutions du script.
-
-## 7. **Planning**
-- **Jour 1-2** : Élaboration de l’algorithme et structure du projet.
-- **Jour 3-4** : Développement des fonctionnalités principales.
-- **Jour 5** : Tests et validation.
-- **Jour 6** : Documentation et livraison.
+### Exemple d'utilisation
+Supposons que l'utilisateur souhaite consolider deux fichiers CSV contenant l’inventaire des départements Outils et Jardinage. Il effectue ensuite une recherche sur les produits de la catégorie Outils pour vérifier les stocks disponibles et génère un rapport récapitulatif pour analyser la valeur totale des produits en stock. Le résultat est une consolidation réussie, des résultats de recherche immédiats et un rapport enregistré dans inventory_report.csv.
