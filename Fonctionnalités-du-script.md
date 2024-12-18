@@ -18,3 +18,7 @@ Le programme sauvegarde automatiquement la base consolidée lors de la fermeture
 
 ### Exemple d'utilisation
 Supposons que l'utilisateur souhaite consolider deux fichiers CSV contenant l’inventaire des départements Outils et Jardinage. Il effectue ensuite une recherche sur les produits de la catégorie Outils pour vérifier les stocks disponibles et génère un rapport récapitulatif pour analyser la valeur totale des produits en stock. Le résultat est une consolidation réussie, des résultats de recherche immédiats et un rapport enregistré dans inventory_report.csv.
+
+### Lien vers la vidéo youtube
+
+https://youtu.be/0KBYGeT7X-o
